@@ -11,24 +11,30 @@ interface CardHandProps {
 }
 
 export function CardHand({ deck, selected, disabled, onSelect }: CardHandProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const selectedCardRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    const revealSelected = () => {
-      selectedCardRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "nearest",
-        inline: "nearest",
-      });
-    };
+    const container = containerRef.current;
+    const card = selectedCardRef.current;
+    if (!container || !card) return;
 
-    revealSelected();
-    window.addEventListener("resize", revealSelected);
-    return () => window.removeEventListener("resize", revealSelected);
+    const containerRect = container.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const left =
+      container.scrollLeft +
+      (cardRect.left - containerRect.left) -
+      (containerRect.width - cardRect.width) / 2;
+
+    container.scrollTo({
+      left: Math.max(0, left),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    });
   }, [selected]);
 
   return (
     <div
+      ref={containerRef}
       className="card-scroll -mx-2 overflow-x-auto px-2 pb-1.5 pt-4"
       role="group"
       aria-label="Your vote"

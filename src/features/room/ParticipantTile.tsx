@@ -77,7 +77,7 @@ export function ParticipantTile({
       <div className="mt-2 flex max-w-full items-center gap-1">
         <span className="truncate text-xs font-medium text-on-felt">{participant.name}</span>
         {isSelf && (
-          <span className="shrink-0 rounded-full bg-white/10 px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide text-on-felt/65">
+          <span className="shrink-0 rounded-full bg-white/10 px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide text-on-felt/80">
             you
           </span>
         )}
@@ -104,13 +104,13 @@ interface ParticipantStatus {
 
 function participantStatus(participant: PublicParticipant, revealed: boolean): ParticipantStatus {
   if (!participant.connected) {
-    return { label: "Away", dot: "bg-on-felt/25", text: "text-on-felt/40" };
+    return { label: "Away", dot: "bg-on-felt/25", text: "text-on-felt/70" };
   }
 
   if (revealed) {
     return participant.hasVoted
-      ? { label: "Revealed", dot: "bg-good", text: "text-on-felt/65" }
-      : { label: "No card", dot: "bg-on-felt/25", text: "text-on-felt/45" };
+      ? { label: "Revealed", dot: "bg-good", text: "text-on-felt/75" }
+      : { label: "No card", dot: "bg-on-felt/25", text: "text-on-felt/65" };
   }
 
   return participant.hasVoted

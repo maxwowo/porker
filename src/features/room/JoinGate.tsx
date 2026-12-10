@@ -58,7 +58,7 @@ export function JoinGate({ code, info, onJoin }: JoinGateProps) {
             Pull up
             <br />a chair.
           </h1>
-          <p className="mt-3 max-w-xs text-sm leading-6 text-on-felt/65">
+          <p className="mt-3 max-w-xs text-sm leading-6 text-on-felt/75">
             The table is set. Pick a name and join the round.
           </p>
 

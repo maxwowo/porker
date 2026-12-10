@@ -1,4 +1,5 @@
 import { Check, Eye, EyeOff, RotateCcw } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { voteLabel } from "../../../shared/decks";
 import type { PublicParticipant, RoomSnapshot } from "../../../shared/protocol";
 import { Button } from "../../components/Button";
@@ -24,6 +25,15 @@ export function RoomBoard({ snapshot, status, actions }: RoomBoardProps) {
   const votedCount = snapshot.participants.filter((participant) => participant.hasVoted).length;
   const waiting = snapshot.participants.filter((participant) => !participant.hasVoted);
   const selfWaiting = waiting.some((participant) => participant.id === snapshot.self.id);
+
+  const trayRef = useRef<HTMLElement>(null);
+  const previousPhaseRef = useRef(snapshot.phase);
+
+  useEffect(() => {
+    if (previousPhaseRef.current === snapshot.phase) return;
+    previousPhaseRef.current = snapshot.phase;
+    trayRef.current?.focus({ preventScroll: true });
+  }, [snapshot.phase]);
 
   return (
     <div className="space-y-4">
@@ -59,7 +69,11 @@ export function RoomBoard({ snapshot, status, actions }: RoomBoardProps) {
         </div>
       </section>
 
-      <section className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 rounded-tray border border-line bg-surface/95 p-3 shadow-tray backdrop-blur-xl sm:p-4">
+      <section
+        ref={trayRef}
+        tabIndex={-1}
+        className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 rounded-tray border border-line bg-surface/95 p-3 shadow-tray backdrop-blur-xl focus:outline-none sm:p-4"
+      >
         {voting ? (
           <VotingTray
             snapshot={snapshot}
@@ -88,7 +102,7 @@ function TableSummary({ round, deckName, total, voting }: TableSummaryProps) {
   const VisibilityIcon = voting ? EyeOff : Eye;
 
   return (
-    <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 text-2xs text-on-felt/55">
+    <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 text-2xs text-on-felt/70">
       <div className="flex flex-wrap items-center gap-2">
         <Pill tone="felt-strong" size="sm">
           Round {round}
@@ -120,7 +134,7 @@ function VotingProgress({ votedCount, total, waiting, selfId }: VotingProgressPr
       <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-on-felt sm:text-[1.7rem]">
         {votingHeadline(votedCount, total)}
       </p>
-      <p className="mt-1.5 text-sm text-on-felt/55">{votingDetail(waiting, selfId)}</p>
+      <p className="mt-1.5 text-sm text-on-felt/70">{votingDetail(waiting, selfId)}</p>
       <div className="mx-auto mt-4 flex max-w-xs items-center gap-2.5">
         <span
           className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10"
@@ -135,7 +149,7 @@ function VotingProgress({ votedCount, total, waiting, selfId }: VotingProgressPr
             style={{ width: `${progress}%` }}
           />
         </span>
-        <span className="text-2xs font-semibold tabular-nums text-on-felt/60">
+        <span className="text-2xs font-semibold tabular-nums text-on-felt/75">
           {votedCount}/{total}
         </span>
       </div>

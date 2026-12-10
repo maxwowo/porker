@@ -16,7 +16,7 @@ export function ResultsBar({ snapshot }: { snapshot: RoomSnapshot }) {
 
   if (results.voteCount === 0) {
     return (
-      <p className="rounded-control border border-white/10 bg-white/5 px-4 py-3 text-sm text-on-felt/60">
+      <p className="rounded-control border border-white/10 bg-white/5 px-4 py-3 text-sm text-on-felt/75">
         Nobody put a card down. Start a new round when the team is ready.
       </p>
     );
@@ -29,7 +29,7 @@ export function ResultsBar({ snapshot }: { snapshot: RoomSnapshot }) {
   ].flatMap((metric) => (metric ? [metric] : []));
 
   return (
-    <div className="mx-auto w-full max-w-lg" aria-live="polite">
+    <div className="mx-auto w-full max-w-lg">
       <div className="flex flex-wrap items-end justify-center gap-x-6 gap-y-3">
         {metrics.map((metric) => (
           <Metric key={metric.label} label={metric.label} value={metric.value} />
@@ -54,7 +54,7 @@ export function ResultsBar({ snapshot }: { snapshot: RoomSnapshot }) {
                 style={{ width: `${Math.max(bucket.percentage, MIN_BAR_PERCENTAGE)}%` }}
               />
             </span>
-            <span className="w-4 text-right text-xs tabular-nums text-on-felt/55">
+            <span className="w-4 text-right text-xs tabular-nums text-on-felt/70">
               {bucket.count}
             </span>
           </div>
@@ -68,7 +68,7 @@ function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="text-center">
       <div className="font-display text-3xl font-bold tracking-[-0.04em] text-on-felt">{value}</div>
-      <div className="mt-0.5 text-[0.65rem] font-medium uppercase tracking-[0.12em] text-on-felt/45">
+      <div className="mt-0.5 text-[0.65rem] font-medium uppercase tracking-[0.12em] text-on-felt/70">
         {label}
       </div>
     </div>

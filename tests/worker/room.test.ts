@@ -1,7 +1,14 @@
 import { env } from "cloudflare:workers";
 import { runDurableObjectAlarm } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
-import type { ClientMessage, RoomSnapshot, ServerMessage } from "../../shared/protocol";
+import {
+  CLOSE_PROTOCOL_ERROR,
+  CLOSE_ROOM_FULL,
+  type ClientMessage,
+  type RoomSnapshot,
+  type ServerMessage,
+} from "../../shared/protocol";
+import { MAX_PARTICIPANTS } from "../../shared/validation";
 import type { Room } from "../../worker/src/room";
 
 declare global {
@@ -114,6 +121,46 @@ describe("Room Durable Object", () => {
     alice.close();
   });
 
+  it("rejects joins with an invalid participant id", async () => {
+    const stub = await createRoom("FFFFF4");
+    const socket = await TestSocket.connect(stub);
+
+    socket.join("short", "Alice");
+    const error = await socket.error();
+    expect(error).toMatchObject({ code: "INVALID_PARTICIPANT" });
+    expect(await socket.closedCode()).toBe(CLOSE_PROTOCOL_ERROR);
+  });
+
+  it("rejects joins with an invalid name", async () => {
+    const stub = await createRoom("FFFFF2");
+    const socket = await TestSocket.connect(stub);
+
+    socket.join(ALICE, "   ");
+    const error = await socket.error();
+    expect(error).toMatchObject({ code: "INVALID_NAME" });
+    expect(await socket.closedCode()).toBe(CLOSE_PROTOCOL_ERROR);
+  });
+
+  it("rejects the participant who would overflow the room", async () => {
+    const stub = await createRoom("FFFFF3");
+    const sockets: TestSocket[] = [];
+
+    for (let index = 0; index < MAX_PARTICIPANTS; index += 1) {
+      const socket = await TestSocket.connect(stub);
+      sockets.push(socket);
+      socket.join(`p${String(index).padStart(7, "0")}`, `Person ${index}`);
+      await socket.state((snapshot) => snapshot.participants.length === index + 1);
+    }
+
+    const overflow = await TestSocket.connect(stub);
+    overflow.join("overflow-participant", "Too Many");
+    const error = await overflow.error();
+    expect(error).toMatchObject({ code: "ROOM_FULL" });
+    expect(await overflow.closedCode()).toBe(CLOSE_ROOM_FULL);
+
+    for (const socket of sockets) socket.close();
+  });
+
   it("deletes the room when the expiry alarm runs", async () => {
     const stub = await createRoom("EEEEEE");
 
@@ -145,12 +192,16 @@ class TestSocket {
     predicate: (message: ServerMessage) => boolean;
     resolve: (message: ServerMessage) => void;
   }> = [];
+  private readonly closePromise: Promise<number>;
 
   private constructor(private readonly socket: WebSocket) {
     socket.addEventListener("message", (event) => {
       if (typeof event.data !== "string") return;
       this.queue.push(JSON.parse(event.data) as ServerMessage);
       this.flush();
+    });
+    this.closePromise = new Promise((resolve) => {
+      socket.addEventListener("close", (event) => resolve(event.code));
     });
   }
 
@@ -173,6 +224,16 @@ class TestSocket {
 
   send(message: ClientMessage): void {
     this.socket.send(JSON.stringify(message));
+  }
+
+  async error(): Promise<{ code: string; message: string }> {
+    const message = await this.next((candidate) => candidate.type === "error");
+    if (message.type !== "error") throw new Error("Expected an error message");
+    return message;
+  }
+
+  async closedCode(): Promise<number> {
+    return this.closePromise;
   }
 
   async state(predicate: (snapshot: RoomSnapshot) => boolean = () => true): Promise<RoomSnapshot> {

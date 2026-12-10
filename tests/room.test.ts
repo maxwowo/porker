@@ -4,7 +4,6 @@ import {
   createRoom,
   joinRoom,
   removeParticipant,
-  renameParticipant,
   resetRoom,
   revealRoom,
   toSnapshot,
@@ -107,12 +106,8 @@ describe("room model", () => {
     expect(castVote(room, BOB, "5", NOW + 5)).toBe(room);
   });
 
-  it("renames and removes participants", () => {
+  it("removes participants", () => {
     let room = readyRoom();
-    room = renameParticipant(room, ALICE, "Alicia", NOW + 3);
-    expect(room.participants[ALICE].name).toBe("Alicia");
-    expect(renameParticipant(room, ALICE, "Alicia", NOW + 4)).toBe(room);
-
     room = removeParticipant(room, BOB, NOW + 5);
     expect(room.participants[BOB]).toBeUndefined();
     expect(removeParticipant(room, BOB, NOW + 6)).toBe(room);

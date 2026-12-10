@@ -54,7 +54,6 @@ export type ClientMessage =
   | { type: "vote"; card: string | null }
   | { type: "reveal" }
   | { type: "reset" }
-  | { type: "rename"; name: string }
   | { type: "leave" };
 
 export type ServerMessage =

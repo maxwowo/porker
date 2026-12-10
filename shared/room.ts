@@ -61,18 +61,6 @@ export function resetRoom(room: RoomRecord, now: number): RoomRecord {
   });
 }
 
-export function renameParticipant(
-  room: RoomRecord,
-  participantId: string,
-  name: string,
-  now: number,
-): RoomRecord {
-  const participant = room.participants[participantId];
-  if (!participant || participant.name === name) return room;
-
-  return updateParticipant(room, now, { ...participant, name });
-}
-
 export function removeParticipant(
   room: RoomRecord,
   participantId: string,

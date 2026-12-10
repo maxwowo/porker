@@ -25,7 +25,6 @@ export interface RoomSocketActions {
   vote: (card: string | null) => void;
   reveal: () => void;
   reset: () => void;
-  rename: (name: string) => void;
   leave: () => void;
 }
 
@@ -210,7 +209,6 @@ export function useRoomSocket({ code, participantId, name, enabled }: UseRoomSoc
       vote: (card) => send({ type: "vote", card }),
       reveal: () => send({ type: "reveal" }),
       reset: () => send({ type: "reset" }),
-      rename: (nextName) => send({ type: "rename", name: nextName }),
       leave: () => {
         send({ type: "leave" });
         window.setTimeout(() => socketRef.current?.close(CLOSE_NORMAL, "Left room"), 100);

@@ -15,7 +15,6 @@ import {
   isRoomFull,
   joinRoom,
   removeParticipant,
-  renameParticipant,
   resetRoom,
   revealRoom,
   toSnapshot,
@@ -232,15 +231,6 @@ export class Room extends DurableObject<Env> {
       case "reset":
         await this.commit(resetRoom(this.room, now));
         return;
-      case "rename": {
-        const name = normalizeDisplayName(message.name);
-        if (!name) {
-          trySend(ws, { type: "error", code: "INVALID_NAME", message: NAME_REQUIREMENT });
-          return;
-        }
-        await this.commit(renameParticipant(this.room, participantId, name, now));
-        return;
-      }
       case "leave":
         await this.commit(removeParticipant(this.room, participantId, now));
         this.closeSocketsFor(participantId);

@@ -42,8 +42,6 @@ export function parseClientMessage(raw: string): ClientMessage | null {
       return message.card === null || typeof message.card === "string"
         ? { type: "vote", card: message.card }
         : null;
-    case "rename":
-      return typeof message.name === "string" ? { type: "rename", name: message.name } : null;
     case "reveal":
     case "reset":
     case "leave":

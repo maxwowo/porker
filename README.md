@@ -111,4 +111,4 @@ V1 has no host role (anyone can reveal or reset), no story titles, no queue, no 
 - All fonts and assets are bundled or self-hosted. There are no third-party requests.
 - Pages sends a strict CSP, `noindex`, and clickjacking protection.
 - The room worker is not publicly routable.
-- Rooms are deleted 24 hours after the last join, vote, reveal, reset, rename, or leave.
+- Rooms are deleted 24 hours after the last join, vote, reveal, reset, or leave.

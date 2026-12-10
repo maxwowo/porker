@@ -1,5 +1,5 @@
 import { Check, Eye, EyeOff, RotateCcw } from "lucide-react";
-import { voteLabel } from "../../../shared/room";
+import { voteLabel } from "../../../shared/decks";
 import type { PublicParticipant, RoomSnapshot } from "../../../shared/protocol";
 import { Button } from "../../components/Button";
 import { Pill } from "../../components/Pill";

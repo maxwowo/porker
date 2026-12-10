@@ -1,7 +1,7 @@
 import type { ButtonHTMLAttributes } from "react";
 import { cn } from "../lib/cn";
 
-type Variant = "primary" | "secondary" | "ghost" | "felt";
+type Variant = "primary" | "secondary" | "ghost";
 type Size = "sm" | "md" | "lg" | "icon";
 type Shape = "rounded" | "pill";
 
@@ -15,7 +15,6 @@ const variants: Record<Variant, string> = {
   primary: "bg-pink-strong text-on-pink shadow-action hover:brightness-[1.04]",
   secondary: "border border-line bg-surface text-ink hover:bg-muted",
   ghost: "text-ink-muted hover:bg-muted hover:text-ink",
-  felt: "border border-white/15 bg-white/10 text-on-felt hover:bg-white/15",
 };
 
 const sizes: Record<Size, string> = {

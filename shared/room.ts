@@ -1,4 +1,4 @@
-import { findCard, getDeck, isCardValue } from "./decks";
+import { getDeck, isCardValue } from "./decks";
 import type { DeckId } from "./decks";
 import type { ParticipantRecord, PublicParticipant, RoomRecord, RoomSnapshot } from "./protocol";
 import { MAX_PARTICIPANTS } from "./validation";
@@ -110,10 +110,6 @@ export function toSnapshot(
     },
     version: room.version,
   };
-}
-
-export function voteLabel(deckId: DeckId, value: string): string {
-  return findCard(getDeck(deckId), value)?.label ?? value;
 }
 
 function toPublicParticipant(

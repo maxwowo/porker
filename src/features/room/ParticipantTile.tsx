@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import type { DeckId } from "../../../shared/decks";
 import type { PublicParticipant } from "../../../shared/protocol";
-import { voteLabel } from "../../../shared/room";
+import { voteLabel } from "../../../shared/decks";
 import { Avatar } from "../../components/Avatar";
 import { PlayingCard } from "../../components/PlayingCard";
 import { cn } from "../../lib/cn";
@@ -35,7 +35,7 @@ export function ParticipantTile({
       )}
     >
       <div className="relative">
-        <Avatar name={participant.name} participantId={participant.id} size="md" />
+        <Avatar name={participant.name} participantId={participant.id} />
         <span
           role="img"
           className={cn(

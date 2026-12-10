@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import { cn } from "../lib/cn";
 import { PigMark } from "./Logo";
 
-type CardSize = "sm" | "md" | "lg";
+type CardSize = "sm" | "md";
 type CardFace = "front" | "back" | "empty";
 
 interface CardStyle {
@@ -29,11 +29,6 @@ const sizes: Record<CardSize, CardStyle> = {
     dimensions: "h-[86px] w-[64px] rounded-[17px] text-[2rem]",
     mark: "size-2.5",
     backMark: "size-6",
-  },
-  lg: {
-    dimensions: "h-[98px] w-[71px] rounded-[18px] text-[2.35rem]",
-    mark: "size-3",
-    backMark: "size-7",
   },
 };
 

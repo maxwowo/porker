@@ -93,3 +93,7 @@ export function findCard(deck: Deck, value: string): DeckCard | undefined {
 export function isCardValue(deck: Deck, value: unknown): value is string {
   return typeof value === "string" && findCard(deck, value) !== undefined;
 }
+
+export function voteLabel(deckId: DeckId, value: string): string {
+  return findCard(getDeck(deckId), value)?.label ?? value;
+}

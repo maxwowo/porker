@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
   generateRoomCode,
-  isRoomCode,
   normalizeRoomCode,
   ROOM_CODE_LENGTH,
   sanitizeRoomCodeInput,
@@ -20,7 +19,7 @@ describe("validation", () => {
     expect(codes.size).toBe(50);
     for (const code of codes) {
       expect(code).toHaveLength(ROOM_CODE_LENGTH);
-      expect(isRoomCode(code)).toBe(true);
+      expect(normalizeRoomCode(code)).toBe(code);
       expect(code).not.toMatch(/[01ILO]/);
     }
   });

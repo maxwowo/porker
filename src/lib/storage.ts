@@ -64,10 +64,6 @@ export function writeJson(key: string, value: unknown): void {
   bestEffort(() => getStore().setItem(key, JSON.stringify(value)));
 }
 
-export function removeKey(key: string): void {
-  bestEffort(() => getStore().removeItem(key));
-}
-
 function bestEffort(action: () => void): void {
   try {
     action();

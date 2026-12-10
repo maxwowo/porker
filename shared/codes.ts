@@ -19,7 +19,3 @@ export function sanitizeRoomCodeInput(input: string): string {
     .toUpperCase()
     .slice(0, ROOM_CODE_LENGTH);
 }
-
-export function isRoomCode(input: string): boolean {
-  return ROOM_CODE_PATTERN.test(input);
-}

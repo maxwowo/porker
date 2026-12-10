@@ -9,27 +9,19 @@ const avatarTones = [
   "avatar-violet",
 ] as const;
 
-const sizes = {
-  sm: "size-8 text-2xs",
-  md: "size-10 text-xs",
-  lg: "size-12 text-sm",
-};
-
 interface AvatarProps {
   name: string;
   participantId: string;
-  size?: keyof typeof sizes;
   className?: string;
 }
 
-export function Avatar({ name, participantId, size = "md", className }: AvatarProps) {
+export function Avatar({ name, participantId, className }: AvatarProps) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "grid shrink-0 place-items-center rounded-full font-semibold uppercase tracking-wide ring-2 ring-white/70",
+        "grid size-10 shrink-0 place-items-center rounded-full text-xs font-semibold uppercase tracking-wide ring-2 ring-white/70",
         avatarTones[hash(participantId) % avatarTones.length],
-        sizes[size],
         className,
       )}
     >

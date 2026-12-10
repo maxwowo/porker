@@ -1,7 +1,7 @@
 import { CheckCircle2 } from "lucide-react";
 import { computeResults, voteDistribution } from "../../../shared/results";
 import type { RoomSnapshot } from "../../../shared/protocol";
-import { voteLabel } from "../../../shared/room";
+import { voteLabel } from "../../../shared/decks";
 import { Pill } from "../../components/Pill";
 import { formatNumber } from "../../lib/format";
 

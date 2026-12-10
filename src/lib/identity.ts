@@ -1,5 +1,5 @@
 import { isValidParticipantId } from "../../shared/validation";
-import { readJson, removeKey, writeJson } from "./storage";
+import { readJson, writeJson } from "./storage";
 
 const NAME_KEY = "porker:name";
 
@@ -18,10 +18,6 @@ export function loadName(): string {
 
 export function saveName(name: string): void {
   writeJson(NAME_KEY, name);
-}
-
-export function forgetName(): void {
-  removeKey(NAME_KEY);
 }
 
 export function peekIdentity(code: string): StoredIdentity | null {

@@ -7,8 +7,8 @@
     "moduleDetection": "force",
     "jsx": "react-jsx",
     "noUncheckedSideEffectImports": true,
-    "types": ["vite/client"]
+    "types": ["vite/client", "node"]
   },
-  "include": ["src", "shared", "tests"],
+  "include": ["src", "shared", "tests", "e2e", "playwright.config.ts"],
   "exclude": ["tests/worker"]
 }

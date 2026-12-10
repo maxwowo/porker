@@ -60,6 +60,15 @@ npm run build
 npm run format
 ```
 
+## Testing
+
+Green CI is meant to be sufficient evidence that a change works — no manual pass over a preview deployment required. The layers:
+
+- **Unit** (`npm run test:unit`): the shared room model, results, validation, the Pages Functions HTTP edge, and DOM tests for the socket hook (driven by a fake WebSocket), room board, forms, storage, identity, and theme helpers.
+- **Worker integration** (`npm run test:worker`): the real `Room` Durable Object under the Workers test pool — joins, vote privacy, reveal/reset, leave, expiry alarm, and join rejections.
+- **Browser e2e** (`npm run test:e2e`): Playwright drives two browser contexts through a complete game against the real local stack (Vite → Pages Functions → Durable Object), plus axe accessibility checks on the home page, join gate, and room states. One-time setup: `npx playwright install chromium`.
+- **CI** runs format + typecheck + both test suites on every PR and push to `main`, and the e2e suite in a separate job with cached browsers.
+
 ## Deploying
 
 The Pages project is connected to GitHub, so pushes to `main` automatically build and deploy `https://porkr.pages.dev`. Pushes to other branches create preview deployments.

@@ -108,7 +108,7 @@ export function CreateRoomForm() {
         </Button>
       </form>
 
-      <div className="my-5 flex items-center gap-3 text-2xs font-medium uppercase tracking-[0.14em] text-ink-muted/70">
+      <div className="my-5 flex items-center gap-3 text-2xs font-medium uppercase tracking-[0.14em] text-ink-muted">
         <span className="h-px flex-1 bg-line" />
         or join a table
         <span className="h-px flex-1 bg-line" />

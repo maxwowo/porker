@@ -1,4 +1,3 @@
-import { Check } from "lucide-react";
 import { DECK_LIST } from "../../../shared/decks";
 import type { Deck, DeckId } from "../../../shared/decks";
 import { cn } from "../../lib/cn";
@@ -17,8 +16,8 @@ interface DeckPickerProps {
 export function DeckPicker({ value, onChange }: DeckPickerProps) {
   return (
     <fieldset>
-      <legend className="mb-2 text-xs font-medium text-ink-muted">Deck</legend>
-      <div className="space-y-2">
+      <legend className="mb-2 text-sm font-semibold text-ink">Deck</legend>
+      <div className="grid gap-2 sm:grid-cols-3">
         {DECK_LIST.map((deck) => (
           <DeckOption
             key={deck.id}
@@ -42,8 +41,8 @@ function DeckOption({ deck, selected, onSelect }: DeckOptionProps) {
   return (
     <label
       className={cn(
-        "flex cursor-pointer items-center gap-3 rounded-control border p-3 transition has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-pink-strong/50 has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-surface",
-        selected ? "border-pink/60 bg-pink-soft/55" : "border-line bg-surface hover:bg-muted/55",
+        "flex cursor-pointer items-center gap-3 rounded-xl border-2 p-3 transition has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/25 sm:flex-col sm:items-start",
+        selected ? "border-accent bg-accent-soft/60" : "border-line bg-surface hover:border-ink/25",
       )}
     >
       <input
@@ -56,27 +55,17 @@ function DeckOption({ deck, selected, onSelect }: DeckOptionProps) {
       />
       <span
         className={cn(
-          "grid size-9 shrink-0 place-items-center rounded-lg border text-xs font-semibold",
+          "grid h-10 w-8 shrink-0 place-items-center rounded-md border font-display text-base font-extrabold transition",
           selected
-            ? "border-pink/30 bg-surface text-pink-strong"
-            : "border-line bg-muted/60 text-ink-muted",
+            ? "-rotate-6 border-card-ink/10 bg-card text-accent shadow-card"
+            : "border-line bg-muted text-ink-muted",
         )}
       >
         {deckGlyphs[deck.id]}
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium text-ink">{deck.name}</span>
-        <span className="block truncate text-xs text-ink-muted">{deck.description}</span>
-      </span>
-      <span
-        className={cn(
-          "grid size-5 shrink-0 place-items-center rounded-full border transition",
-          selected
-            ? "border-pink-strong bg-pink-strong text-on-pink"
-            : "border-line text-transparent",
-        )}
-      >
-        <Check className="size-3" strokeWidth={3} />
+      <span className="flex min-w-0 flex-col gap-0.5">
+        <span className="text-sm font-semibold text-ink">{deck.name}</span>
+        <span className="text-xs leading-snug text-ink-muted">{deck.description}</span>
       </span>
     </label>
   );

@@ -5,7 +5,7 @@ const avatarTones = [
   "avatar-amber",
   "avatar-mint",
   "avatar-indigo",
-  "avatar-clay",
+  "avatar-sky",
   "avatar-violet",
 ] as const;
 
@@ -20,7 +20,7 @@ export function Avatar({ name, participantId, className }: AvatarProps) {
     <span
       aria-hidden="true"
       className={cn(
-        "grid size-10 shrink-0 place-items-center rounded-full text-xs font-semibold uppercase tracking-wide ring-2 ring-white/70",
+        "grid size-7 shrink-0 place-items-center rounded-full text-[0.62rem] font-bold uppercase tracking-wide",
         avatarTones[hash(participantId) % avatarTones.length],
         className,
       )}

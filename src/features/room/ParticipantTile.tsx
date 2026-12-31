@@ -39,8 +39,8 @@ export function ParticipantTile({
         <span
           role="img"
           className={cn(
-            "absolute bottom-0 right-0 size-3 rounded-full border-2 border-felt",
-            participant.connected ? "bg-good" : "bg-on-felt/30",
+            "absolute bottom-0 right-0 size-3 rounded-full border-2 border-table",
+            participant.connected ? "bg-good" : "bg-on-table/30",
           )}
           aria-label={participant.connected ? "Connected" : "Away"}
         />
@@ -52,8 +52,8 @@ export function ParticipantTile({
           label={cardVisible ? cardLabel : ""}
           size="sm"
           className={cn(
-            isSelf && !revealed && "ring-2 ring-pink/80 ring-offset-2 ring-offset-felt",
-            !isSelf && showPickedBadge && "ring-2 ring-gold/70 ring-offset-2 ring-offset-felt",
+            isSelf && !revealed && "ring-2 ring-accent ring-offset-2 ring-offset-table",
+            !isSelf && showPickedBadge && "ring-2 ring-warn/80 ring-offset-2 ring-offset-table",
             revealed && participant.hasVoted && "card-reveal",
           )}
           style={
@@ -65,8 +65,8 @@ export function ParticipantTile({
           <span
             aria-hidden="true"
             className={cn(
-              "absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full shadow-badge ring-2 ring-felt",
-              isSelf ? "bg-pink text-on-pink" : "bg-gold text-felt-deep",
+              "absolute -right-1.5 -top-1.5 grid size-5 place-items-center rounded-full shadow-card ring-2 ring-table",
+              isSelf ? "bg-accent text-on-accent" : "bg-warn text-table-deep",
             )}
           >
             <Check className="size-3" strokeWidth={3.5} />
@@ -75,9 +75,9 @@ export function ParticipantTile({
       </div>
 
       <div className="mt-2 flex max-w-full items-center gap-1">
-        <span className="truncate text-xs font-medium text-on-felt">{participant.name}</span>
+        <span className="truncate text-xs font-medium text-on-table">{participant.name}</span>
         {isSelf && (
-          <span className="shrink-0 rounded-full bg-white/10 px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide text-on-felt/80">
+          <span className="shrink-0 rounded-full bg-white/10 px-1.5 py-0.5 text-[0.6rem] font-semibold uppercase tracking-wide text-on-table/80">
             you
           </span>
         )}
@@ -104,16 +104,16 @@ interface ParticipantStatus {
 
 function participantStatus(participant: PublicParticipant, revealed: boolean): ParticipantStatus {
   if (!participant.connected) {
-    return { label: "Away", dot: "bg-on-felt/25", text: "text-on-felt/70" };
+    return { label: "Away", dot: "bg-on-table/25", text: "text-on-table/70" };
   }
 
   if (revealed) {
     return participant.hasVoted
-      ? { label: "Revealed", dot: "bg-good", text: "text-on-felt/75" }
-      : { label: "No card", dot: "bg-on-felt/25", text: "text-on-felt/65" };
+      ? { label: "Revealed", dot: "bg-good", text: "text-on-table/75" }
+      : { label: "No card", dot: "bg-on-table/25", text: "text-on-table/65" };
   }
 
   return participant.hasVoted
-    ? { label: "Card in", dot: "bg-good", text: "text-on-felt/80" }
-    : { label: "Waiting", dot: "bg-gold", text: "text-on-felt/70" };
+    ? { label: "Card in", dot: "bg-good", text: "text-on-table/80" }
+    : { label: "Waiting", dot: "bg-warn", text: "text-on-table/70" };
 }

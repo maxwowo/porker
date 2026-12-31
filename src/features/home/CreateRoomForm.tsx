@@ -58,22 +58,22 @@ export function CreateRoomForm() {
   }
 
   return (
-    <section className="relative rounded-panel border border-line bg-surface p-5 shadow-panel-lg sm:p-6">
-      <div className="flex items-start gap-3">
-        <IconBadge>
-          <Sparkles className="size-5" />
-        </IconBadge>
+    <section className="rounded-[1.75rem] border border-line bg-surface p-6 shadow-panel sm:p-8">
+      <div className="flex items-start justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-bold tracking-[-0.02em] text-ink">
+          <h2 className="font-display text-3xl font-extrabold tracking-[-0.035em] text-ink">
             Start a table
           </h2>
-          <p className="mt-0.5 text-sm text-ink-muted">
+          <p className="mt-1 text-sm leading-relaxed text-ink-muted">
             Name yourself, pick a deck, and share the link.
           </p>
         </div>
+        <IconBadge>
+          <Sparkles className="size-5" />
+        </IconBadge>
       </div>
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-5" aria-busy={pending}>
+      <form onSubmit={handleSubmit} className="mt-7 flex flex-col gap-6" aria-busy={pending}>
         <TextField
           label="Your name"
           value={name}
@@ -88,7 +88,7 @@ export function CreateRoomForm() {
         <DeckPicker value={deckId} onChange={setDeckId} />
 
         {submitError && (
-          <p className="rounded-control bg-danger/10 px-3 py-2 text-sm text-danger" role="alert">
+          <p className="rounded-xl bg-danger/10 px-3.5 py-2.5 text-sm text-danger" role="alert">
             {submitError}
           </p>
         )}
@@ -108,7 +108,7 @@ export function CreateRoomForm() {
         </Button>
       </form>
 
-      <div className="my-5 flex items-center gap-3 text-2xs font-medium uppercase tracking-[0.14em] text-ink-muted">
+      <div className="my-6 flex items-center gap-3 text-2xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
         <span className="h-px flex-1 bg-line" />
         or join a table
         <span className="h-px flex-1 bg-line" />

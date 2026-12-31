@@ -54,18 +54,14 @@ export function CardHand({ deck, selected, disabled, onSelect }: CardHandProps) 
               onClick={() => onSelect(isSelected ? null : card.value)}
               className={cn(
                 "relative rounded-[1.05rem] transition duration-200 ease-out focus-visible:outline-offset-4 disabled:cursor-not-allowed disabled:opacity-55",
-                isSelected ? "-translate-y-1.5 shadow-card-raised" : "hover:-translate-y-0.5",
+                isSelected ? "-translate-y-3 shadow-card-lift" : "hover:-translate-y-1",
               )}
             >
               <PlayingCard
                 label={card.label}
                 face="front"
                 size="md"
-                className={
-                  isSelected
-                    ? "border-pink-strong ring-2 ring-inset ring-pink-strong/80"
-                    : undefined
-                }
+                className={isSelected ? "border-accent ring-2 ring-inset ring-accent" : undefined}
               />
             </button>
           );

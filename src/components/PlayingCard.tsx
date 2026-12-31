@@ -2,12 +2,12 @@ import type { CSSProperties } from "react";
 import { cn } from "../lib/cn";
 import { PigMark } from "./Logo";
 
-type CardSize = "sm" | "md";
+type CardSize = "sm" | "md" | "lg";
 type CardFace = "front" | "back" | "empty";
 
 interface CardStyle {
   dimensions: string;
-  mark: string;
+  corner: string | null;
   backMark: string;
 }
 
@@ -21,21 +21,26 @@ interface PlayingCardProps {
 
 const sizes: Record<CardSize, CardStyle> = {
   sm: {
-    dimensions: "h-[70px] w-[52px] rounded-[14px] text-[1.6rem]",
-    mark: "size-2",
-    backMark: "size-5",
+    dimensions: "h-[78px] w-[56px] rounded-[10px] text-[1.65rem]",
+    corner: null,
+    backMark: "size-6",
   },
   md: {
-    dimensions: "h-[86px] w-[64px] rounded-[17px] text-[2rem]",
-    mark: "size-2.5",
-    backMark: "size-6",
+    dimensions: "h-[100px] w-[70px] rounded-[12px] text-[2.1rem]",
+    corner: "text-[0.62rem]",
+    backMark: "size-7",
+  },
+  lg: {
+    dimensions: "h-[148px] w-[104px] rounded-[16px] text-[3.2rem]",
+    corner: "text-[0.85rem]",
+    backMark: "size-10",
   },
 };
 
 const faces: Record<CardFace, string> = {
-  front: "border-line bg-card text-card-ink shadow-card",
-  back: "card-back border-felt-deep/60 text-white/90",
-  empty: "border-dashed border-white/15 bg-white/[0.025] text-on-felt/25",
+  front: "border-card-ink/10 bg-card text-card-ink shadow-card",
+  back: "card-back border-on-table/30 text-on-accent shadow-card",
+  empty: "border-dashed border-on-table/25 bg-on-table/[0.03] text-on-table/30",
 };
 
 export function PlayingCard({
@@ -45,7 +50,7 @@ export function PlayingCard({
   className,
   style,
 }: PlayingCardProps) {
-  const { dimensions, mark, backMark } = sizes[size];
+  const { dimensions, corner, backMark } = sizes[size];
   const compactLabel = label.length <= 2;
 
   return (
@@ -61,12 +66,30 @@ export function PlayingCard({
     >
       {face === "front" && (
         <>
-          <PigMark className={cn("absolute left-1.5 top-1.5 opacity-25", mark)} />
-          <PigMark className={cn("absolute bottom-1.5 right-1.5 rotate-180 opacity-25", mark)} />
+          {corner && label && (
+            <>
+              <span
+                className={cn(
+                  "absolute left-1.5 top-1 font-display font-bold leading-none text-accent",
+                  corner,
+                )}
+              >
+                {label}
+              </span>
+              <span
+                className={cn(
+                  "absolute bottom-1 right-1.5 rotate-180 font-display font-bold leading-none text-accent",
+                  corner,
+                )}
+              >
+                {label}
+              </span>
+            </>
+          )}
           <span
             className={cn(
-              "font-display font-bold leading-none tracking-[-0.06em]",
-              !compactLabel && "text-[0.72em] tracking-[-0.08em]",
+              "font-display font-extrabold leading-none tracking-[-0.06em]",
+              !compactLabel && "text-[0.66em] tracking-[-0.04em]",
             )}
           >
             {label}
@@ -76,13 +99,14 @@ export function PlayingCard({
 
       {face === "back" && (
         <>
-          <span className="absolute inset-1.5 rounded-[inherit] border border-white/15" />
-          <span className="card-back-pattern absolute inset-0 opacity-30" />
-          <PigMark className={cn("relative text-white/85", backMark)} />
+          <span className="absolute inset-1 rounded-[inherit] border border-on-accent/40" />
+          <span className="relative grid place-items-center rounded-full bg-card p-1 text-accent">
+            <PigMark className={backMark} />
+          </span>
         </>
       )}
 
-      {face === "empty" && <span className="text-lg font-medium">·</span>}
+      {face === "empty" && <span className="text-lg font-semibold">?</span>}
     </div>
   );
 }

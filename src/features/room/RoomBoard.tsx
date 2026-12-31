@@ -36,14 +36,12 @@ export function RoomBoard({ snapshot, status, actions }: RoomBoardProps) {
   }, [snapshot.phase]);
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-4">
       <h1 className="sr-only">
         Planning poker room {snapshot.code}, round {snapshot.round}
       </h1>
 
-      <section className="poker-table relative overflow-hidden rounded-table border border-white/10 px-4 pb-6 pt-5 text-on-felt shadow-table sm:px-6 sm:pb-8 sm:pt-6">
-        <div aria-hidden="true" className="felt-texture pointer-events-none absolute inset-0" />
-
+      <section className="lattice lattice-frame relative overflow-hidden rounded-[2rem] px-5 pb-7 pt-6 text-on-table shadow-table sm:px-8 sm:pb-9 sm:pt-7">
         <TableSummary
           round={snapshot.round}
           deckName={snapshot.deck.name}
@@ -72,7 +70,7 @@ export function RoomBoard({ snapshot, status, actions }: RoomBoardProps) {
       <section
         ref={trayRef}
         tabIndex={-1}
-        className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 rounded-tray border border-line bg-surface/95 p-3 shadow-tray backdrop-blur-xl focus:outline-none sm:p-4"
+        className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 rounded-[1.75rem] border border-line bg-surface/95 p-3 shadow-tray backdrop-blur-xl focus:outline-none sm:p-4"
       >
         {voting ? (
           <VotingTray
@@ -102,9 +100,9 @@ function TableSummary({ round, deckName, total, voting }: TableSummaryProps) {
   const VisibilityIcon = voting ? EyeOff : Eye;
 
   return (
-    <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 text-2xs text-on-felt/70">
+    <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 text-2xs text-on-table/70">
       <div className="flex flex-wrap items-center gap-2">
-        <Pill tone="felt-strong" size="sm">
+        <Pill tone="table-strong" size="sm">
           Round {round}
         </Pill>
         <span>{deckName}</span>
@@ -131,10 +129,10 @@ function VotingProgress({ votedCount, total, waiting, selfId }: VotingProgressPr
 
   return (
     <div className="mx-auto max-w-lg text-center">
-      <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-on-felt sm:text-[1.7rem]">
+      <p className="font-display text-2xl font-semibold tracking-[-0.03em] text-on-table sm:text-[1.7rem]">
         {votingHeadline(votedCount, total)}
       </p>
-      <p className="mt-1.5 text-sm text-on-felt/70">{votingDetail(waiting, selfId)}</p>
+      <p className="mt-1.5 text-sm text-on-table/70">{votingDetail(waiting, selfId)}</p>
       <div className="mx-auto mt-4 flex max-w-xs items-center gap-2.5">
         <span
           className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10"
@@ -145,11 +143,11 @@ function VotingProgress({ votedCount, total, waiting, selfId }: VotingProgressPr
           aria-label="Cards in"
         >
           <span
-            className="block h-full rounded-full bg-gradient-to-r from-pink to-gold transition-[width] duration-500 ease-out"
+            className="block h-full rounded-full bg-accent transition-[width] duration-500 ease-out"
             style={{ width: `${progress}%` }}
           />
         </span>
-        <span className="text-2xs font-semibold tabular-nums text-on-felt/75">
+        <span className="text-2xs font-semibold tabular-nums text-on-table/75">
           {votedCount}/{total}
         </span>
       </div>
@@ -202,8 +200,8 @@ function VotingTray({
         <p
           className={cn(
             "text-center text-2xs text-ink-muted sm:text-left",
-            !connected && "text-gold",
-            connected && selfWaiting && "text-pink-strong",
+            !connected && "text-warn",
+            connected && selfWaiting && "text-accent",
           )}
         >
           {trayMessage(connected, votedCount, waitingCount, selfWaiting)}
@@ -249,7 +247,7 @@ function RevealedTray({ snapshot, connected, actions }: RevealedTrayProps) {
           <RotateCcw className="size-4.5" />
           New round
         </Button>
-        <span className={cn("text-center text-2xs text-ink-muted", !connected && "text-gold")}>
+        <span className={cn("text-center text-2xs text-ink-muted", !connected && "text-warn")}>
           {connected ? "Everyone can start a new round" : "Reconnecting to the table…"}
         </span>
       </div>

@@ -6,7 +6,7 @@ import { Button } from "../../components/Button";
 import { Input } from "../../components/Input";
 
 const roomCodeInputStyles =
-  "min-w-0 flex-1 font-display text-base font-semibold uppercase tracking-[0.22em] placeholder:font-sans placeholder:font-normal placeholder:tracking-normal";
+  "min-w-0 flex-1 font-display text-lg font-bold uppercase tracking-[0.3em] placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:tracking-[0.2em]";
 
 export function JoinRoomForm() {
   const navigate = useNavigate();
@@ -26,8 +26,8 @@ export function JoinRoomForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-2">
-      <label htmlFor="room-code" className="block text-xs font-medium text-ink-muted">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-2">
+      <label htmlFor="room-code" className="text-sm font-semibold text-ink">
         Have a code?
       </label>
       <div className="flex gap-2">
@@ -46,12 +46,12 @@ export function JoinRoomForm() {
           aria-describedby={error ? "room-code-error" : undefined}
           className={roomCodeInputStyles}
         />
-        <Button type="submit" variant="secondary" className="shrink-0">
+        <Button type="submit" variant="ink" className="h-12 shrink-0 px-6">
           Join
         </Button>
       </div>
       {error && (
-        <p id="room-code-error" className="text-xs text-danger" role="alert">
+        <p id="room-code-error" className="text-sm text-danger" role="alert">
           {error}
         </p>
       )}

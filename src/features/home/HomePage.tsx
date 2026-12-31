@@ -1,12 +1,11 @@
 import { EyeOff, Ghost, TimerReset } from "lucide-react";
-import { IconBadge } from "../../components/IconBadge";
+import { CardFan } from "../../components/CardFan";
 import { PigMark } from "../../components/Logo";
-import { PigMascot } from "../../components/PigMascot";
 import { Pill } from "../../components/Pill";
 import { SiteHeader } from "../../components/SiteHeader";
 import { CreateRoomForm } from "./CreateRoomForm";
 
-const features = [
+const houseRules = [
   {
     icon: EyeOff,
     title: "Face-down by default",
@@ -24,86 +23,70 @@ const features = [
   },
 ];
 
-const highlights = ["No sign-up", "Private votes", "Self-cleaning rooms"];
-
 export function HomePage() {
   return (
-    <div className="relative min-h-dvh overflow-x-clip">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(ellipse_at_top,var(--pink-soft),transparent_68%)] opacity-80"
-      />
+    <div className="flex min-h-dvh flex-col overflow-x-clip">
+      <SiteHeader>
+        <span className="hidden text-xs font-medium text-ink-muted sm:inline">
+          No accounts. No ads. No nonsense.
+        </span>
+      </SiteHeader>
 
-      <div className="relative">
-        <SiteHeader>
-          <span className="hidden text-xs font-medium text-ink-muted sm:inline">
-            No accounts. No ads. No nonsense.
-          </span>
-        </SiteHeader>
-      </div>
+      <main className="flex-1">
+        <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-6 sm:px-8 sm:pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-24">
+          <div className="flex flex-col items-start">
+            <Pill tone="accent">
+              <PigMark className="size-3.5" />
+              Anonymous planning poker
+            </Pill>
 
-      <main className="relative">
-        <section className="mx-auto max-w-6xl px-5 pb-14 pt-8 sm:pt-14 lg:pb-24">
-          <div className="grid items-start gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
-            <div>
-              <Pill tone="accent">
-                <PigMark className="size-3.5" />
-                Anonymous planning poker
-              </Pill>
+            <h1 className="mt-6 text-balance font-display text-[clamp(3rem,8vw,5.75rem)] font-extrabold leading-[0.9] tracking-[-0.05em] text-ink">
+              Point stories,
+              <br />
+              <span className="text-accent">not fingers.</span>
+            </h1>
 
-              <h1 className="mt-6 font-display text-[clamp(2.9rem,7vw,5rem)] font-bold leading-[0.94] tracking-[-0.055em] text-ink">
-                Point stories,
-                <br />
-                <span className="text-pink-strong">not fingers.</span>
-              </h1>
+            <p className="mt-6 max-w-md text-pretty text-lg leading-relaxed text-ink-muted">
+              A calm, anonymous planning table for your team. Pick a card, reveal together, and get
+              back to building.
+            </p>
 
-              <p className="mt-6 max-w-lg text-base leading-7 text-ink-muted sm:text-lg">
-                A calm, anonymous planning table for your team. Pick a card, reveal together, and
-                get back to building.
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-2">
-                {highlights.map((highlight) => (
-                  <Pill key={highlight}>{highlight}</Pill>
-                ))}
-              </div>
-
-              <PigMascot className="mt-8 w-56 sm:w-64 lg:mt-7" />
-            </div>
-
-            <CreateRoomForm />
+            <CardFan className="mt-12 hidden self-center sm:block lg:self-start lg:ml-10" />
           </div>
+
+          <CreateRoomForm />
         </section>
 
-        <section className="mx-auto max-w-6xl px-5 pb-16">
-          <div className="grid gap-3 sm:grid-cols-3">
-            {features.map(({ icon: Icon, title, body }) => (
-              <article
-                key={title}
-                className="rounded-card border border-line bg-surface/80 p-5 shadow-panel"
-              >
-                <IconBadge size="sm">
-                  <Icon className="size-4.5" />
-                </IconBadge>
-                <h2 className="mt-4 font-display text-base font-bold tracking-[-0.01em] text-ink">
-                  {title}
-                </h2>
-                <p className="mt-1.5 text-sm leading-6 text-ink-muted">{body}</p>
-              </article>
-            ))}
+        <section aria-labelledby="house-rules" className="px-3 pb-12 sm:px-8">
+          <div className="lattice lattice-frame mx-auto max-w-6xl rounded-[2rem] px-6 py-10 text-on-table shadow-table sm:px-10 sm:py-14">
+            <h2
+              id="house-rules"
+              className="font-display text-sm font-bold uppercase tracking-[0.2em] text-on-table/70"
+            >
+              House rules
+            </h2>
+            <div className="mt-8 grid gap-8 sm:grid-cols-3 sm:gap-6">
+              {houseRules.map(({ icon: Icon, title, body }) => (
+                <article key={title} className="flex flex-col gap-3">
+                  <span className="grid size-11 place-items-center rounded-xl bg-card text-accent shadow-card">
+                    <Icon className="size-5" />
+                  </span>
+                  <h3 className="font-display text-xl font-bold tracking-[-0.02em]">{title}</h3>
+                  <p className="text-sm leading-relaxed text-on-table/75">{body}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-line/80">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2">
-            <PigMark className="size-4 text-pink-strong" />
-            <span className="font-display font-semibold text-ink">Porker</span>
-            <span>— planning poker without the noise.</span>
-          </div>
-          <span>Rooms expire 24 hours after the last activity. No tracking.</span>
+      <footer className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-5 py-8 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="flex items-center gap-2">
+          <PigMark className="size-4 text-accent" />
+          <span className="font-display font-bold text-ink">porker</span>
+          <span>— planning poker without the noise.</span>
         </div>
+        <span>Rooms expire 24 hours after the last activity. No tracking.</span>
       </footer>
     </div>
   );

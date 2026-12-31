@@ -189,7 +189,7 @@ function ConnectingTable({ code, status }: { code: string; status: ConnectionSta
 
 function RoomSkeleton() {
   return (
-    <div className="mt-2 animate-pulse rounded-table bg-felt/90 p-5 sm:p-6">
+    <div className="mt-2 lattice animate-pulse rounded-[2rem] p-5 sm:p-6">
       <div className="h-4 w-52 rounded-full bg-white/10" />
       <div className="mt-10 flex justify-center gap-6">
         {[0, 1, 2, 3].map((item) => (
@@ -215,7 +215,7 @@ interface RoomNoticeProps {
 function RoomNotice({ title, body, action, secondaryAction }: RoomNoticeProps) {
   return (
     <div className="flex min-h-[58vh] items-center justify-center">
-      <section className="w-full max-w-md rounded-panel border border-line bg-surface p-7 text-center shadow-panel-lg sm:p-9">
+      <section className="w-full max-w-md rounded-[1.75rem] border border-line bg-surface p-7 text-center shadow-panel sm:p-9">
         <IconBadge size="lg" className="mx-auto">
           <PigMark className="size-9" />
         </IconBadge>

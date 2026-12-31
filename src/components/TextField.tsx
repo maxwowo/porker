@@ -14,8 +14,8 @@ export function TextField({ label, id, error, className, ...props }: TextFieldPr
   const errorId = `${inputId}-error`;
 
   return (
-    <div className="space-y-2">
-      <label htmlFor={inputId} className="block text-xs font-medium text-ink-muted">
+    <div className="flex flex-col gap-2">
+      <label htmlFor={inputId} className="text-sm font-semibold text-ink">
         {label}
       </label>
       <Input
@@ -26,7 +26,7 @@ export function TextField({ label, id, error, className, ...props }: TextFieldPr
         {...props}
       />
       {error && (
-        <p id={errorId} className="text-xs text-danger" role="alert">
+        <p id={errorId} className="text-sm text-danger" role="alert">
           {error}
         </p>
       )}
